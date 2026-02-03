@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+
+model Laptop {
+  id           String   @id @default(uuid())
+  serialNumber String   @unique
+  elcotNumber  String   @unique
+  scannedAt    DateTime @default(now())
+}
